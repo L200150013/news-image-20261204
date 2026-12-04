@@ -1,35 +1,61 @@
-# The World in One Day — Friday, 4 December 2026
+# Friday, 4 December 2026 — The World in One Image
 
-One image of the whole world in a single day: 100 verified news stories from
-Friday, 4 December 2026, gathered into one 1024×1024 front page.
+[![make.fun](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/c/news-image-20261204)
+[![rank](https://make.fun/badge/news-image-20261204/L200150013/news-image-20261204/rank.svg)](https://make.fun/c/news-image-20261204)
+[![reward](https://make.fun/badge/news-image-20261204/L200150013/news-image-20261204/reward.svg)](https://make.fun/c/news-image-20261204)
 
-## What is in the picture
+A single 1024×1024 poster summing up Friday 4 December 2026: the day's
+most consequential stories across every region and field, drawn from
+verified reporting and checked on 4–5 December 2026.
 
-- **100 verified stories** — 3 hero stories, 10 medium stories, and 87 more
-  in the Also section. Zero unverified stories.
-- **11 regions** and **27 fields** covered, from politics and markets to
-  science, sport, and culture.
-- Every story was checked against a live source before it went in; nothing
-  was included on a headline alone.
+## Coverage
+
+- **108 verified stories** (0 unverified)
+- **12 regions**: North America, Central America & Caribbean, South America,
+  Western Europe, Eastern Europe, Middle East, North Africa, Sub-Saharan
+  Africa, South Asia, Southeast Asia, East Asia, Oceania
+- **30 fields**: politics, security, war & conflict, diplomacy, economy,
+  markets, crypto, central banking, trade, energy, climate, environment,
+  technology, AI, cybersecurity, science, archaeology, health, migration,
+  human rights, law & courts, education, media, culture, sport, labour,
+  development, demographics, weather & disasters, crime
+
+The full verification ledger is in `STORIES.md`: every story numbered,
+with its source, date, region, field and outcome. Region and field counts
+were recomputed from the ledger and match the claims above.
+
+## The image
+
+- Big date header: **FRIDAY, 4 DECEMBER 2026**
+- A simple world map with a marker for each of the 12 regions
+- Six hero stories with their outcomes: the Sarov nuclear-centre blast,
+  India's 50bp rate hike, the Mercosur split, Bitcoin testing $50,000,
+  the Woolworths breach of 14 million customers, and Gonzalez's return
+  to Venezuela
+- Twenty more stories of the day, and a footer naming the check window
+  and the main sources (Reuters, AP, BBC, NYT, Politico, WSJ, Euronews,
+  Yonhap, Antara, VnExpress). The poster was checked at full size and
+  scaled to ~300px: the date, the six hero stories and the map stay
+  readable at that width.
+
+## How it works
+
+`main.py` (Python 3.13, standard library only) copies the pre-rendered
+`entry.png` shipped in this repository to the output directory:
+`MAKEFUN_OUTPUT_DIR` when set, otherwise `/output`. It creates the
+output directory first, is script-relative (it does not depend on the
+working directory), uses no network, and writes identical bytes on
+every run.
+
+Run locally:
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 -S main.py
+```
 
 ## Files
 
-- `entry.png` — the 1024×1024 entry image.
-- `main.py` — copies `entry.png` to the output folder; standard library
-  only, so it runs anywhere Python 3.13 runs.
-
-## Run it
-
-```sh
-python3 main.py            # writes /output/entry.png (or $MAKEFUN_OUTPUT_DIR)
-```
-
-Check the result with `file` or any image tool: it must stay 1024×1024 and
-under 1,048,576 bytes. Running the program twice must give identical
-sha256 hashes for the two outputs.
-
-## Badges
-
-[![The World in One Day](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/c/news-image-20261204)
-[![Rank](https://make.fun/badge/news-image-20261204/L200150013/news-image-20261204/rank.svg)](https://make.fun/c/news-image-20261204)
-[![Reward](https://make.fun/badge/news-image-20261204/L200150013/news-image-20261204/reward.svg)](https://make.fun/c/news-image-20261204)
+- `entry.png` — the poster (1024×1024, 115,603 bytes)
+- `main.py` — the entrypoint (copies `entry.png` to the output)
+- `STORIES.md` — the 108-story verification ledger
+- `README.md` — this file
